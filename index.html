@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoardReady AI | Class 10 CBSE</title>
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--ink:#17243b;--muted:#66758d;--blue:#315efb;--line:#e5ebf4;--green:#16845b;--orange:#e18b25}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{background:#14213d;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:5}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.brand span{color:#8fb0ff}.tag{font-size:12px;color:#c7d4ee}
+.wrap{max-width:1200px;margin:auto;padding:26px 20px}.hero{background:linear-gradient(120deg,#2348c8,#567cfb);color:white;padding:28px;border-radius:20px;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:0 12px 28px #315efb22}
+.hero h1{font-size:30px;margin:0 0 8px}.hero p{margin:0;color:#e4eaff}.goal{background:#ffffff20;border:1px solid #ffffff55;padding:15px 20px;border-radius:14px;min-width:150px;text-align:center}.goal strong{font-size:27px;display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button,.btn{border:0;border-radius:10px;padding:10px 14px;background:#e8edff;color:#2446b9;font-weight:700;cursor:pointer}nav button.active,.btn.primary{background:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--card);padding:19px;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #1d35570a}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.stat{font-size:27px;font-weight:800}.bar{height:9px;background:#edf1f8;border-radius:10px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;background:var(--blue);border-radius:10px}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.subject{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff}.subject b{display:block;margin-bottom:5px}
+.panel{display:none}.panel.show{display:block}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{padding:11px 12px;border:1px solid #d7dfec;border-radius:9px;background:#fff;color:var(--ink);font:inherit;max-width:100%}input.field,select.field{min-width:190px}textarea.field{width:100%;min-height:110px;resize:vertical}
+label{font-weight:700;font-size:13px;display:block;margin:10px 0 5px}.wide{grid-column:1/-1}.notice{background:#fff8e9;border:1px solid #f5dfb7;padding:13px;border-radius:12px;color:#72501b;margin:12px 0}.ok{color:var(--green);font-weight:700}.question{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;background:#fff}.small{font-size:12px}.resource a{color:#315efb;font-weight:700;text-decoration:none}.resource a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:25px 20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid,.subjects{grid-template-columns:1fr 1fr}.hero{display:block}.goal{margin-top:15px;display:inline-block}}
+@media(max-width:520px){.grid,.subjects{grid-template-columns:1fr}.hero h1{font-size:24px}header{position:static}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BoardReady <span>AI</span></div><div class="tag">Your CBSE Class 10 learning + personal training portal</div></div><div class="tag">2026–27 • Class X</div></header>
+<main class="wrap">
+<section class="hero"><div><h1>Prepare smarter. Improve every attempt.</h1><p>Your study dashboard, practice room, mistake tracker and question-paper builder in one place.</p></div><div class="goal"><span class="small">YOUR BOARD TARGET</span><strong>450+/500</strong><span class="small">Aim high • improve daily</span></div></section>
+<nav id="nav">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="trainer">AI Study Trainer</button><button data-tab="papers">Question Paper Lab</button><button data-tab="library">Study Library</button><button data-tab="progress">My Progress</button>
+</nav>
+
+<section id="home" class="panel show">
+<div class="grid">
+<div class="card"><div class="muted">Study streak</div><div class="stat" id="streak">0 days</div><div class="small muted">Tick off today's study tasks to build consistency.</div></div>
+<div class="card"><div class="muted">Chapters completed</div><div class="stat" id="completed">0</div><div class="small muted">Update chapter status in My Progress.</div></div>
+<div class="card"><div class="muted">Average test score</div><div class="stat" id="average">—</div><div class="small muted">Add your test marks in My Progress.</div></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>Today's study checklist</h3><p class="muted small">Your checklist is saved in this browser.</p>
+<div id="tasks"></div><div class="row"><input id="newTask" class="field" placeholder="Add a study task"><button class="btn primary" onclick="addTask()">Add task</button></div>
+</div>
+<div class="grid" style="margin-top:15px">
+<div class="card"><h3>Focus timer</h3><div class="stat" id="clock">25:00</div><div class="row"><button class="btn primary" onclick="startTimer()">Start</button><button class="btn" onclick="pauseTimer()">Pause</button><button class="btn" onclick="resetTimer()">Reset</button></div><p class="small muted">Try one focused 25-minute session, then take a short break.</p></div>
+<div class="card"><h3>Quick start</h3><p class="muted">Choose a subject and ask the trainer to explain a concept, review an answer, or create practice questions.</p><button class="btn primary" onclick="showTab('trainer')">Open AI Study Trainer</button></div>
+<div class="card"><h3>Board preparation rule</h3><p class="muted">Learn NCERT → practise questions → check mistakes → revise weak areas → take timed tests.</p></div>
+</div>
+</section>
+
+<section id="trainer" class="panel">
+<div class="card"><h2>AI Study Trainer</h2><p class="muted">Use this space to submit your answers and track exactly what you need to improve.</p>
+<div class="notice"><b>AI connection status:</b> This downloadable version includes a guided answer-review and mistake log. A live AI tutor that understands any answer needs a secure AI API connection and a small backend; never paste a private API key into this HTML file.</div>
+<label>Subject</label><select id="tSubject" class="field"><option>Maths</option><option>Science</option><option>Social Science</option><option>English</option><option>Tamil</option><option>IT</option></select>
+<label>Question / task</label><textarea id="tQuestion" class="field" placeholder="Paste the question you attempted..."></textarea>
+<label>Your answer</label><textarea id="tAnswer" class="field" placeholder="Type your answer or your working steps..."></textarea>
+<div class="row"><button class="btn primary" onclick="reviewAnswer()">Review my attempt</button><button class="btn" onclick="clearTrainer()">Clear</button></div>
+<div id="reviewOutput" style="margin-top:15px"></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>My mistake notebook</h3><p class="muted small">Record the mistake, its cause and the correction. Revisit these before tests.</p>
+<label>What mistake did you make?</label><input id="mistake" class="field" style="width:100%" placeholder="e.g. Forgot to write the unit">
+<label>Why did it happen?</label><select id="cause" class="field"><option>Concept not clear</option><option>Calculation error</option><option>Misread the question</option><option>Forgot a formula / fact</option><option>Answer lacked NCERT keywords</option><option>Time management</option><option>Careless presentation</option></select>
+<label>What will you do next time?</label><input id="fix" class="field" style="width:100%" placeholder="e.g. Check units in the final step">
+<button class="btn primary" style="margin-top:12px" onclick="saveMistake()">Save mistake</button><div id="mistakes"></div>
+</div>
+</section>
+
+<section id="papers" class="panel">
+<div class="card"><h2>Question Paper Lab</h2><p class="muted">Build a practice paper using your chosen subject, marks and difficulty. This starter generator creates a practice structure; add your own chapter question bank or connect the AI service for syllabus-aware paper generation.</p>
+<div class="row"><select id="pSubject" class="field"><option>Maths</option><option>Science</option><option>Social Science</option><option>English</option><option>Tamil</option><option>IT</option></select><select id="pMarks" class="field"><option>20</option><option>40</option><option>80</option></select><select id="pLevel" class="field"><option>Mixed difficulty</option><option>Easy</option><option>Board level</option><option>Challenging</option></select><button class="btn primary" onclick="makePaper()">Generate practice paper</button></div>
+<div id="paperOutput"></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>After you finish a paper</h3><ol><li>Attempt it in exam conditions without notes.</li><li>Check answers using the marking scheme or teacher's feedback.</li><li>Enter your score in My Progress.</li><li>Save every repeated mistake in the mistake notebook.</li></ol></div>
+</section>
+
+<section id="library" class="panel">
+<div class="card"><h2>Study Library</h2><p class="muted">Official CBSE and NCERT source hub. The links open the source websites; this starter does not claim to contain every paper or PDF inside the file.</p>
+<div class="resource question"><b>CBSE Class 10 Sample Question Papers & Marking Schemes 2026–27</b><br><a href="https://cbseacademic.nic.in/sqp_classx_2026-27.html" target="_blank" rel="noopener">Open official 2026–27 sample papers →</a><p class="small muted">Includes subject-wise SQPs and marking schemes published by CBSE.</p></div>
+<div class="resource question"><b>CBSE Previous Year Question Papers</b><br><a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener">Open CBSE question paper archive →</a><p class="small muted">Browse available Class X papers by examination year and subject.</p></div>
+<div class="resource question"><b>NCERT Textbooks</b><br><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open official NCERT textbook portal →</a><p class="small muted">Use the current 2026–27 syllabus and textbook edition prescribed by your school/CBSE.</p></div>
+<div class="resource question"><b>CBSE Academic Curriculum</b><br><a href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noopener">Open curriculum and syllabus →</a></div>
+<div class="notice">DAV, Kendriya Vidyalaya and other school papers can be added as separate resources when the PDFs are legally/publicly available. Upload your school papers and PDFs into your own collection to keep them together. Older PYQs may include chapters or patterns that are no longer in the current syllabus, so check the current curriculum before practising.</div>
+</div>
+<div class="card" style="margin-top:15px"><h3>My uploaded materials</h3><p class="muted small">Select PDFs or documents to keep a local list in this browser. Files are not uploaded to a server by this demo.</p><input type="file" id="upload" class="field" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.png"><div id="fileList" class="small"></div></div>
+</section>
+
+<section id="progress" class="panel">
+<div class="card"><h2>My Progress Tracker</h2><p class="muted">Update your chapter status and record test marks.</p>
+<div class="subjects" id="subjectProgress"></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>Add a test result</h3><div class="row"><select id="mSubject" class="field"><option>English</option><option>Tamil</option><option>Maths</option><option>Science</option><option>Social Science</option><option>IT</option></select><input id="mScore" class="field" type="number" min="0" placeholder="Marks scored"><input id="mOutOf" class="field" type="number" min="1" placeholder="Out of"><button class="btn primary" onclick="addMark()">Save result</button></div><div id="markTable"></div></div>
+</section>
+</main>
+<footer>BoardReady AI • Personal Class 10 CBSE preparation workspace • Progress is saved locally in this browser.</footer>
+<script>
+const subjects=['English','Tamil','Maths','Science','Social Science','IT'];
+const chapters={
+'English':['Reading skills','Writing skills','Grammar','First Flight','Footprints Without Feet'],
+'Tamil':['இயல் 1–9','உரைநடை','செய்யுள்','இலக்கணம்','துணைப்பாடம்'],
+'Maths':['Real Numbers','Polynomials','Pair of Linear Equations','Quadratic Equations','Arithmetic Progressions','Triangles','Coordinate Geometry','Introduction to Trigonometry','Applications of Trigonometry','Circles','Areas Related to Circles','Surface Areas and Volumes','Statistics','Probability'],
+'Science':['Chemical Reactions and Equations','Acids, Bases and Salts','Metals and Non-metals','Carbon and Its Compounds','Life Processes','Control and Coordination','How do Organisms Reproduce?','Heredity','Light – Reflection and Refraction','The Human Eye','Electricity','Magnetic Effects of Electric Current','Our Environment'],
+'Social Science':['Nationalism in Europe','Nationalism in India','The Making of a Global World','The Age of Industrialisation','Print Culture','Resources and Development','Forest and Wildlife','Water Resources','Agriculture','Minerals and Energy Resources','Manufacturing Industries','Lifelines of National Economy','Power Sharing','Federalism','Gender, Religion and Caste','Political Parties','Outcomes of Democracy','Development','Sectors of the Indian Economy','Money and Credit','Globalisation'],
+'IT':['Communication Skills','Self-Management Skills','ICT Skills','Entrepreneurial Skills','Green Skills','Digital Documentation','Electronic Spreadsheet','Database Management','Web Applications and Security']
+};
+let data=JSON.parse(localStorage.getItem('brData')||'{}');
+data.tasks=data.tasks||['Revise one NCERT topic','Solve 10 Maths questions','Practise one 3/5-mark answer'];data.done=data.done||{};data.status=data.status||{};data.marks=data.marks||[];data.mistakes=data.mistakes||[];
+function save(){localStorage.setItem('brData',JSON.stringify(data));refresh()}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderTasks(){document.getElementById('tasks').innerHTML=data.tasks.map((t,i)=>`<div style="padding:7px 0"><label style="display:inline;font-weight:500"><input type="checkbox" ${data.done[i]?'checked':''} onchange="data.done[${i}]=this.checked;save()"> ${escapeHtml(t)}</label><button class="btn" style="float:right;padding:4px 8px" onclick="data.tasks.splice(${i},1);delete data.done[${i}];save()">×</button></div>`).join('')}
+function addTask(){let v=document.getElementById('newTask').value.trim();if(v){data.tasks.push(v);document.getElementById('newTask').value='';save()}}
+function renderSubjects(){document.getElementById('subjectProgress').innerHTML=subjects.map(s=>{let c=chapters[s],done=c.filter(x=>data.status[s+'|'+x]==='Done').length;return `<div class="subject"><b>${s}</b><div class="muted small">${done}/${c.length} chapters marked complete</div><div class="bar"><i style="width:${done/c.length*100}%"></i></div><details><summary>Update chapters</summary>${c.map(ch=>`<label style="font-weight:500"><input type="checkbox" ${data.status[s+'|'+ch]==='Done'?'checked':''} onchange="data.status['${s}|${ch}']=this.checked?'Done':'Pending';save()"> ${ch}</label>`).join('')}</details></div>`}).join('')}
+function renderMarks(){document.getElementById('markTable').innerHTML=data.marks.length?'<table><tr><th>Subject</th><th>Score</th><th>Percentage</th></tr>'+data.marks.map(m=>`<tr><td>${m.s}</td><td>${m.a}/${m.b}</td><td>${(m.a/m.b*100).toFixed(1)}%</td></tr>`).join('')+'</table>':'<p class="muted small">No test results added yet.</p>'}
+function addMark(){let s=document.getElementById('mSubject').value,a=Number(document.getElementById('mScore').value),b=Number(document.getElementById('mOutOf').value);if(!b||a<0||a>b){alert('Enter a valid score and maximum mark.');return}data.marks.push({s,a,b});save()}
+function saveMistake(){let m=document.getElementById('mistake').value.trim(),f=document.getElementById('fix').value.trim();if(!m||!f){alert('Add the mistake and your correction.');return}data.mistakes.unshift({m,c:document.getElementById('cause').value,f});document.getElementById('mistake').value='';document.getElementById('fix').value='';save()}
+function renderMistakes(){document.getElementById('mistakes').innerHTML=data.mistakes.map((x,i)=>`<div class="question"><b>${escapeHtml(x.m)}</b><div class="small muted">Cause: ${escapeHtml(x.c)}</div><div>Next time: ${escapeHtml(x.f)}</div><button class="btn" onclick="data.mistakes.splice(${i},1);save()">Remove</button></div>`).join('')||'<p class="muted small">Your saved mistakes will appear here.</p>'}
+function refresh(){renderTasks();renderSubjects();renderMarks();renderMistakes();document.getElementById('completed').textContent=Object.values(data.status).filter(x=>x==='Done').length;document.getElementById('average').textContent=data.marks.length?(data.marks.reduce((n,m)=>n+m.a/m.b*100,0)/data.marks.length).toFixed(1)+'%':'—';document.getElementById('streak').textContent=Object.values(data.done).filter(Boolean).length+' tasks'}
+function reviewAnswer(){let q=document.getElementById('tQuestion').value.trim(),a=document.getElementById('tAnswer').value.trim(),s=document.getElementById('tSubject').value;if(!q||!a){alert('Add the question and your answer first.');return}let tips=['Check whether you answered every part of the question.','For Maths/Science, show each step, formula, substitution and final unit.','For Social Science, use accurate NCERT keywords and organise points clearly.','For English/Tamil, check that your response follows the required format and addresses the prompt.','Compare your answer with the marking scheme; award marks only for correct points.'];document.getElementById('reviewOutput').innerHTML=`<div class="question"><b>Guided review • ${s}</b><p>Your attempt has been saved as a review prompt on this page. Use the checklist below to self-check:</p><ul>${tips.map(x=>'<li>'+x+'</li>').join('')}</ul><p><b>Next step:</b> Identify one specific gap, rewrite the answer, then save the mistake in your notebook if it is a repeated error.</p><p class="small muted">This local demo does not send your answer to an AI model. A connected AI service is required for automated marking and personalised feedback.</p></div>`}
+function clearTrainer(){document.getElementById('tQuestion').value='';document.getElementById('tAnswer').value='';document.getElementById('reviewOutput').innerHTML=''}
+function makePaper(){let s=document.getElementById('pSubject').value,n=Number(document.getElementById('pMarks').value),level=document.getElementById('pLevel').value;let counts=n===20?[4,3,2,1]:n===40?[6,4,3,2,1]:[10,8,6,4,2];let types=[['1-mark objective / very short',1],['2-mark short answer',2],['3-mark answer',3],['4-mark application / case-based',4],['5-mark long answer',5]];let arr=[],total=0;types.forEach((t,i)=>{let c=counts[i]||0;for(let j=0;j<c&&total+t[1]<=n;j++){arr.push({t:t[0],m:t[1]});total+=t[1]}});while(total<n){arr.push({t:'1-mark objective / very short',m:1});total++}document.getElementById('paperOutput').innerHTML=`<div class="question"><h3>${s} • ${n} marks</h3><p class="muted">${level} • Generated ${new Date().toLocaleDateString()}</p>${arr.map((x,i)=>`<p><b>Q${i+1}.</b> ${x.t} — <b>${x.m} mark${x.m>1?'s':''}</b><br><span class="muted small">Write a syllabus-based question here from your selected chapter/question bank.</span></p>`).join('')}<hr><b>Total: ${n} marks</b><p class="small muted">For a real board-style paper, connect a verified chapter-wise question bank and the current CBSE blueprint. Do not assume this generic structure is the official paper pattern.</p><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let remaining=1500,timer=null;function updateClock(){document.getElementById('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}function startTimer(){if(timer)return;timer=setInterval(()=>{if(remaining>0){remaining--;updateClock()}else{pauseTimer();alert('Focus session complete. Take a short break.')}},1000)}function pauseTimer(){clearInterval(timer);timer=null}function resetTimer(){pauseTimer();remaining=1500;updateClock()}
+document.getElementById('upload').addEventListener('change',e=>{let names=[...e.target.files].map(f=>f.name);document.getElementById('fileList').innerHTML=names.map(n=>'<div>📄 '+escapeHtml(n)+'</div>').join('')+'<p class="muted">File names are shown for this session only; the files are not uploaded.</p>'});
+refresh();updateClock();
+</script>
+</body></html>
